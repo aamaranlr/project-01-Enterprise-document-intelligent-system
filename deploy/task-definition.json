@@ -8,11 +8,11 @@
     "cpuArchitecture": "X86_64",
     "operatingSystemFamily": "LINUX"
   },
-  "executionRoleArn": "arn:aws:iam::722751973687:role/edis-task-execution-role-v1",
+  "executionRoleArn": "arn:aws:iam::560853997368:role/edis-task-execution-role-v1",
   "containerDefinitions": [
     {
       "name": "edis",
-      "image": "722751973687.dkr.ecr.eu-north-1.amazonaws.com/edis-app:latest",
+      "image": "560853997368.dkr.ecr.us-east-2.amazonaws.com/edis-app:latest",
       "essential": true,
       "portMappings": [
         {
@@ -31,7 +31,7 @@
         },
         {
           "name": "LLM_PROVIDER",
-          "value": "groq"
+          "value": "openai"
         },
         {
           "name": "EMBEDDING_PROVIDER",
@@ -48,12 +48,12 @@
       ],
       "secrets": [
         {
-          "name": "GROQ_API_KEY",
-          "valueFrom": "arn:aws:secretsmanager:eu-north-1:722751973687:secret:edis/prod-v1-ub0ZIe:GROQ_API_KEY::"
+          "name": "OPENAI_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:us-east-2:560853997368:secret:edis/prod-v1-CBRaaj:OPENAI_API_KEY::"
         },
         {
           "name": "HF_TOKEN",
-          "valueFrom": "arn:aws:secretsmanager:eu-north-1:722751973687:secret:edis/prod-v1-ub0ZIe:HF_TOKEN::"
+          "valueFrom": "arn:aws:secretsmanager:us-east-2:560853997368:secret:edis/prod-v1-CBRaaj:HF_TOKEN::"
         }
       ],
       "healthCheck": {
@@ -70,7 +70,7 @@
         "logDriver": "awslogs",
         "options": {
           "awslogs-group": "/ecs/edis-v1",
-          "awslogs-region": "eu-north-1",
+          "awslogs-region": "us-east-2",
           "awslogs-stream-prefix": "ecs"
         }
       }
